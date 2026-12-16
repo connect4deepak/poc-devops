@@ -1,0 +1,19 @@
+name: CD
+on:
+  push:
+    branches: [main]
+    # Run after CI succeeds (requires workflow_run trigger in a real setup)
+    # For simplicity, this example runs on every push to main.
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    needs: []
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Bash
+        run: echo "Bash ready"
+      - name: Deploy
+        env:
+          ENVIRONMENT: production
+        run: ./scripts/deploy.sh
